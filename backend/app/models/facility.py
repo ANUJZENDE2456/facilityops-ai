@@ -72,6 +72,33 @@ class Facility(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    access_points = relationship(
+        "AccessPoint",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    cctv_events = relationship(
+        "CCTVEvent",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    visitor_logs = relationship(
+        "VisitorLog",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    security_alerts = relationship(
+        "SecurityAlert",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
     def __repr__(self) -> str:
         return (

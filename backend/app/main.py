@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.routes.energy import router as energy_router
 from app.routes.maintenance import router as maintenance_router
 from app.routes.occupancy import router as occupancy_router
+from app.routes.security import router as security_router
 
 from app.config import settings
 from app.database import get_db
@@ -38,6 +39,10 @@ app.include_router(
 )
 app.include_router(
     occupancy_router,
+    prefix=settings.API_PREFIX,
+)
+app.include_router(
+    security_router,
     prefix=settings.API_PREFIX,
 )
 
