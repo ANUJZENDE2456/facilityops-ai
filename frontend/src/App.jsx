@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Too
 import * as api from './services/energyService';
 import './App.css';
 import MaintenanceDashboard from './components/maintenanceDashboard.jsx';
+import OccupancyDashboard from './components/OccupancyDashboard.jsx';
 
 const TABS = ['Campus Overview', 'Building Detail', 'Anomalies', 'AI Energy Agent', 'Recommendations'];
 const METERS = ['MAIN-METER-01', 'HVAC-01', 'LIGHTING-01', 'PLUG-LOAD-01'];
@@ -344,6 +345,12 @@ export default function App() {
         >
           Predictive Maintenance
         </button>
+        <button
+          className={module === 'Occupancy' ? 'active' : ''}
+          onClick={() => setModule('Occupancy')}
+        >
+          Occupancy Intelligence
+        </button>
       </nav>
 
       {module === 'Energy' && (
@@ -367,9 +374,11 @@ export default function App() {
           {tab === 'AI Energy Agent' && <Agent fid={fid} name={current?.name} />}
           {tab === 'Recommendations' && <Recommendations fid={fid} />}
         </>
-      ) : (
+      ) : module === 'Maintenance' ? (
         <MaintenanceDashboard facilityId={fid} />
-      )}
+      ) : module === 'Occupancy' ? (
+        <OccupancyDashboard facilityId={fid} />
+      ) : null}
     </div>
   );
 }

@@ -66,6 +66,12 @@ class Facility(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    spaces = relationship(
+        "Space",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
     def __repr__(self) -> str:
         return (
