@@ -1,3 +1,4 @@
+import os
 from app.database import SessionLocal, engine
 from app.services.security_alert_service import (
     SecurityAlertService,
@@ -6,17 +7,22 @@ from app.services.security_alert_service import (
 
 def main():
 
-    if (
-        engine.url.host not in {
-            "localhost",
-            "127.0.0.1",
-        }
-        or engine.url.port != 5434
-    ):
+    host = engine.url.host or ""
 
+    is_local = (
+        host in {"localhost", "127.0.0.1"}
+        and engine.url.port == 5434
+    )
+
+    is_production_allowed = (
+        host.endswith(".neon.tech")
+        and os.getenv("ALLOW_PRODUCTION_GENERATION") == "true"
+        and host == os.getenv("EXPECTED_PRODUCTION_DB_HOST")
+    )
+
+    if not (is_local or is_production_allowed):
         raise RuntimeError(
-            "Safety check failed: expected local "
-            "PostgreSQL on port 5434."
+            "Database generation target is not authorized."
         )
 
     db = SessionLocal()

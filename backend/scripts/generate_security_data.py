@@ -7,6 +7,7 @@ Run from backend:
 Existing Energy, Maintenance and Occupancy data
 are not modified.
 """
+import os
 
 import random
 from datetime import datetime, timedelta, timezone
@@ -551,16 +552,22 @@ def generate_facility(db, facility, now):
 def main():
 
     # Protect production from accidental generation.
-    if (
-        engine.url.host not in (
-            "localhost",
-            "127.0.0.1",
-        )
-        or engine.url.port != 5434
-    ):
+    host = engine.url.host or ""
+
+    is_local = (
+        host in {"localhost", "127.0.0.1"}
+        and engine.url.port == 5434
+    )
+
+    is_production_allowed = (
+        host.endswith(".neon.tech")
+        and os.getenv("ALLOW_PRODUCTION_GENERATION") == "true"
+        and host == os.getenv("EXPECTED_PRODUCTION_DB_HOST")
+    )
+
+    if not (is_local or is_production_allowed):
         raise RuntimeError(
-            "Security generator is restricted "
-            "to the local database on port 5434."
+            "Database generation target is not authorized."
         )
 
     now = datetime.now(timezone.utc)
