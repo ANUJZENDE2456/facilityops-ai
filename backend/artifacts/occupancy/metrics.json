@@ -1,0 +1,7 @@
+{
+    "mae": 2.1788,
+    "rmse": 3.8657,
+    "r2": 0.9279,
+    "training_samples": 47790,
+    "testing_samples": 11970
+}

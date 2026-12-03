@@ -1,0 +1,18 @@
+{
+    "algorithm": "Isolation Forest",
+    "accuracy": 99.16,
+    "precision": 84.58,
+    "recall": 91.41,
+    "f1_score": 87.86,
+    "training_samples": 26807,
+    "testing_samples": 11528,
+    "total_ground_truth_anomalies": 1369,
+    "actual_test_anomalies": 384,
+    "predicted_test_anomalies": 415,
+    "true_positives": 351,
+    "true_negatives": 11080,
+    "false_positives": 64,
+    "false_negatives": 33,
+    "label_source": "Reconstructed synthetic scenario rules",
+    "evaluation_split": "Chronological 70/30"
+}
