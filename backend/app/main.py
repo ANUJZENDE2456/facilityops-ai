@@ -10,6 +10,11 @@ from app.routes.energy import router as energy_router
 from app.routes.maintenance import router as maintenance_router
 from app.routes.occupancy import router as occupancy_router
 from app.routes.security import router as security_router
+from app.routes.cost import router as cost_router
+from app.routes.orchestration import router as orchestration_router
+from app.routes.reports import router as reports_router
+from app.routes.auth import router as auth_router
+from app.routes.users import router as users_router
 
 from app.config import settings
 from app.database import get_db
@@ -33,6 +38,7 @@ app.include_router(
     energy_router,
     prefix=settings.API_PREFIX,
 )
+
 app.include_router(
     maintenance_router,
     prefix=settings.API_PREFIX,
@@ -45,7 +51,26 @@ app.include_router(
     security_router,
     prefix=settings.API_PREFIX,
 )
-
+app.include_router(
+    cost_router,
+    prefix=settings.API_PREFIX,
+)
+app.include_router(
+    orchestration_router,
+    prefix=settings.API_PREFIX,
+)
+app.include_router(
+    reports_router,
+    prefix=settings.API_PREFIX,
+)
+app.include_router(
+    auth_router,
+    prefix=settings.API_PREFIX,
+)
+app.include_router(
+    users_router,
+    prefix=settings.API_PREFIX,
+)
 @app.get("/", tags=["General"])
 def root():
     """Root endpoint returning service status message."""

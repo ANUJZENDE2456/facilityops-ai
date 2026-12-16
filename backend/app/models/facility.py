@@ -99,6 +99,40 @@ class Facility(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    operational_expenses = relationship(
+        "OperationalExpense",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    budgets = relationship(
+        "FacilityBudget",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    vendor_contracts = relationship(
+        "VendorContract",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    cost_recommendations = relationship(
+        "CostRecommendation",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    optimization_investments = relationship(
+        "OptimizationInvestment",
+        back_populates="facility",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
     def __repr__(self) -> str:
         return (

@@ -1,0 +1,26 @@
+{
+  "algorithm": "Random Forest Regressor",
+  "currency": "INR",
+  "training_records": 819,
+  "testing_records": 207,
+  "split_date": "2026-09-30",
+  "model_metrics": {
+    "mae": 5555.02,
+    "rmse": 9063.83,
+    "r2_score": 0.2864,
+    "wape_percent": 13.65
+  },
+  "weekly_baseline_metrics": {
+    "mae": 6934.26,
+    "rmse": 11860.04,
+    "r2_score": -0.2219,
+    "wape_percent": 17.04
+  },
+  "recursive_30_day_metrics": {
+    "mae": 6132.6,
+    "rmse": 10944.05,
+    "r2_score": 0.2546,
+    "wape_percent": 14.06
+  },
+  "recursive_evaluation_records": 90
+}
