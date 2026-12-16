@@ -16,9 +16,11 @@ class Settings(BaseSettings):
     API_PREFIX: str = "/api/v1"
     HOST: str = "0.0.0.0"
     PORT: int = 8000
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
     SECRET_KEY: str = "temporary-insecure-secret-key-change-in-production"
-
     # Database Configuration
     DATABASE_URL: str = (
         "postgresql+psycopg://facilityops:YOUR_PASSWORD@localhost:5433/facilityops_db"

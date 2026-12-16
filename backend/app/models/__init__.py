@@ -16,6 +16,16 @@ from app.models.access_event import AccessEvent
 from app.models.cctv_event import CCTVEvent
 from app.models.visitor_log import VisitorLog
 from app.models.security_alert import SecurityAlert
+from app.models.user import User
+from app.models.audit_log import AuditLog
+
+# Milestone 4 - Cost Optimization
+from app.models.operational_expense import OperationalExpense
+from app.models.facility_budget import FacilityBudget
+from app.models.vendor import Vendor
+from app.models.vendor_contract import VendorContract
+from app.models.cost_recommendation import CostRecommendation
+from app.models.optimization_investment import OptimizationInvestment
 
 __all__ = [
     "Base",
@@ -32,4 +42,12 @@ __all__ = [
     "CCTVEvent",
     "VisitorLog",
     "SecurityAlert",
+    "OperationalExpense",
+    "FacilityBudget",
+    "Vendor",
+    "VendorContract",
+    "CostRecommendation",
+    "OptimizationInvestment",
+    "User",
+"AuditLog",
 ]

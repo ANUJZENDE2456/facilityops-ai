@@ -5,6 +5,8 @@ import './App.css';
 import MaintenanceDashboard from './components/maintenanceDashboard.jsx';
 import OccupancyDashboard from './components/OccupancyDashboard.jsx';
 import SecurityDashboard from './components/SecurityDashboard.jsx';
+import CostDashboard from './components/CostDashboard.jsx';
+import ExecutiveDashboard from "./components/ExecutiveDashboard.jsx";
 
 const TABS = ['Campus Overview', 'Building Detail', 'Anomalies', 'AI Energy Agent', 'Recommendations'];
 const METERS = ['MAIN-METER-01', 'HVAC-01', 'LIGHTING-01', 'PLUG-LOAD-01'];
@@ -325,7 +327,10 @@ export default function App() {
       <header>
         <div>
           <h1>FacilityOps AI <span>Smart Facility Operations</span></h1>
-          <p>Agentic AI Platform | Energy, Maintenance, Occupancy &amp; Security</p>
+          <p>
+            Agentic AI Platform | Energy, Maintenance, Occupancy,
+            Security, Cost Optimization &amp; Executive Intelligence
+          </p>
         </div>
         <label>Building
           <select value={fid} onChange={(e) => setFid(+e.target.value)}>
@@ -358,6 +363,18 @@ export default function App() {
         >
           Security Intelligence
         </button>
+        <button
+          className={module === 'Cost' ? 'active' : ''}
+          onClick={() => setModule('Cost')}
+        >
+          Cost Optimization
+        </button>
+        <button
+          className={module === "Executive" ? "active" : ""}
+          onClick={() => setModule("Executive")}
+        >
+          Executive Intelligence
+        </button>
       </nav>
 
       {module === 'Energy' && (
@@ -387,6 +404,10 @@ export default function App() {
         <OccupancyDashboard facilityId={fid} />
       ) : module === 'Security' ? (
         <SecurityDashboard facilityId={fid} />
+      ) : module === 'Cost' ? (
+        <CostDashboard facilityId={fid} />
+      ) : module === "Executive" ? (
+        <ExecutiveDashboard facilityId={fid} />
       ) : null}
     </div>
   );

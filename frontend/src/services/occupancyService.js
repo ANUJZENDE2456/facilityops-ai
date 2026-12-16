@@ -84,3 +84,19 @@ export function askAgent(facilityId, question) {
         body: { question },
     });
 }
+
+export function downloadCampusReport(days = 30) {
+    window.open(
+        `${API_BASE_URL}/reports/campus/pdf?days=${days}`,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+export function downloadFacilityReport(facilityId, days = 30) {
+    window.open(
+        `${API_BASE_URL}/reports/facilities/${facilityId}/pdf?days=${days}`,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
